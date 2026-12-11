@@ -5,8 +5,10 @@ import api from '../../api.js';
 import { usd } from '../../lib/format.js';
 import { Icon } from '../../ui/Icon.jsx';
 import { Badge } from '../../ui/Badge.jsx';
+import { Button } from '../../ui/Button.jsx';
+import { Dialog } from '../../ui/Dialog.jsx';
 import { Switch } from '../../ui/Field.jsx';
-import { Card, InfoTip, Skeleton } from '../../ui/Surface.jsx';
+import { Skeleton } from '../../ui/Surface.jsx';
 import { useToast } from '../../ui/Toast.jsx';
 
 const WORKSPACES = [
@@ -43,8 +45,12 @@ export function Workspaces() {
   );
 }
 
-/** Provider switches and rate cards. Only integrated adapters can be switched on. */
-export function ProviderPanel() {
+/**
+ * Provider switches and rate cards, gathered in one popup. Only integrated
+ * adapters can be switched on; everything lives here so the page itself stays
+ * about discovery.
+ */
+export function ProviderPanel({ open, onOpenChange }) {
   const toast = useToast();
   const [providers, setProviders] = useState(null);
 
@@ -55,8 +61,8 @@ export function ProviderPanel() {
       .catch(() => setProviders([]));
   }, []);
   useEffect(() => {
-    load();
-  }, [load]);
+    if (open) load();
+  }, [open, load]);
 
   const toggle = async (p) => {
     try {
@@ -68,50 +74,65 @@ export function ProviderPanel() {
     }
   };
 
+  const enabled = providers?.filter((p) => p.enabled).length ?? 0;
+  const total30d = providers?.reduce((acc, p) => acc + (p.spend_30d || 0), 0) ?? 0;
+
   return (
-    <Card className="p-4">
-      <div className="flex items-center gap-1.5">
-        <h2 className="text-base font-semibold tracking-tight text-fg">Providers</h2>
-        <InfoTip
-          label="About providers"
-          content="Only integrated adapters can be switched on. Paid search is opt-in. Model calls are metered; charges a provider does not report stay unpriced."
-        />
-      </div>
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      size="lg"
+      title="Providers"
+      description="Only integrated adapters can be switched on. Paid search is opt-in. Model calls are metered; charges a provider does not report stay unpriced."
+      footer={
+        <Button variant="secondary" onClick={() => onOpenChange?.(false)}>
+          Done
+        </Button>
+      }
+    >
       {!providers ? (
-        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
+        <div className="flex flex-col gap-2">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-[76px]" />
           ))}
         </div>
       ) : providers.length === 0 ? (
-        <p className="mt-3 text-sm text-muted">No providers are registered on this server.</p>
+        <p className="text-sm text-muted">No providers are registered on this server.</p>
       ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {providers.map((p) => (
-            <li key={p.id} className="flex items-start gap-3 rounded-md border border-line bg-raised p-3">
-              <div className="min-w-0 flex-1">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <span className="truncate text-sm font-medium text-fg">{p.name}</span>
-                  {!p.implemented ? <Badge tone="neutral">Not integrated</Badge> : null}
+        <>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span>
+              {enabled} of {providers.length} enabled
+            </span>
+            <span className="tabular">30d total {usd(total30d)}</span>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {providers.map((p) => (
+              <li key={p.id} className="flex items-center gap-3 rounded-md border border-line bg-raised p-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate text-sm font-medium text-fg">{p.name}</span>
+                    {!p.implemented ? <Badge tone="neutral">Not integrated</Badge> : null}
+                  </div>
+                  <div className="tabular truncate text-xs text-muted">
+                    {p.unit_type === 'tokens' ? 'Model rates in environment' : usd(p.unit_rate, 4) + ' / ' + p.unit_type}
+                  </div>
+                  <div className="tabular text-xs text-faint">
+                    30d {usd(p.spend_30d)}
+                    {p.unpriced_events > 0 ? ' · ' + p.unpriced_events + ' unpriced' : ''}
+                  </div>
                 </div>
-                <div className="tabular truncate text-xs text-muted">
-                  {p.unit_type === 'tokens' ? 'Model rates in environment' : usd(p.unit_rate, 4) + ' / ' + p.unit_type}
-                </div>
-                <div className="tabular text-xs text-faint">
-                  30d {usd(p.spend_30d)}
-                  {p.unpriced_events > 0 ? ' · ' + p.unpriced_events + ' unpriced' : ''}
-                </div>
-              </div>
-              <Switch
-                checked={Boolean(p.enabled)}
-                disabled={!p.implemented}
-                onChange={() => toggle(p)}
-                label={(p.enabled ? 'Disable ' : 'Enable ') + p.name}
-              />
-            </li>
-          ))}
-        </ul>
+                <Switch
+                  checked={Boolean(p.enabled)}
+                  disabled={!p.implemented}
+                  onChange={() => toggle(p)}
+                  label={(p.enabled ? 'Disable ' : 'Enable ') + p.name}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-    </Card>
+    </Dialog>
   );
 }

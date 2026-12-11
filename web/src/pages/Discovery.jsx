@@ -274,7 +274,7 @@ export default function Discovery() {
         title="Discovery"
         description="Pick anywhere on earth, pick what you sell into, and sweep it. Businesses come back scored and sitting in the review queues - nothing reaches a rep until a person approves it."
         actions={
-          <Button variant={showProviders ? 'accent' : 'secondary'} icon={SlidersHorizontal} onClick={() => setShowProviders((v) => !v)} aria-expanded={showProviders}>
+          <Button variant={showProviders ? 'accent' : 'secondary'} icon={SlidersHorizontal} onClick={() => setShowProviders(true)} aria-expanded={showProviders} aria-haspopup="dialog">
             Providers
           </Button>
         }
@@ -290,8 +290,6 @@ export default function Discovery() {
             { value: 'workspaces', label: 'Workspaces', count: 'Foreign · India · Monitoring' },
           ]}
         />
-
-        {showProviders ? <ProviderPanel /> : null}
 
         {mode === 'workspaces' ? (
           <Workspaces />
@@ -578,6 +576,8 @@ export default function Discovery() {
           </>
         )}
       </div>
+
+      <ProviderPanel open={showProviders} onOpenChange={setShowProviders} />
     </Page>
   );
 }
