@@ -1,0 +1,35 @@
+# Sellbird beside LeadOS on a PC. From the repo root:
+#   docker compose -f integrations/sellbird/compose.yml up -d --build
+# CLAUDE_HOME is the Claude Code sign-in folder Sellbird thinks with.
+# On the server, use compose.coolify.yml instead.
+name: sellbird
+
+services:
+  sellbird:
+    build:
+      context: .
+    image: tanz/sellbird:25ec839
+    container_name: sellbird
+    command: ["dashboard"]
+    ports:
+      # Loopback only: the dashboard holds the outreach engine's keys.
+      - "127.0.0.1:${SELLBIRD_PORT:-5565}:5556"
+    volumes:
+      - sellbird-home:/data/sellbird
+      # The Claude CLI refreshes its sign-in in place, so share the folder
+      # rather than copying it (a copy would log the host CLI out).
+      - type: bind
+        source: ${CLAUDE_HOME:-${USERPROFILE:-${HOME}}/.claude}
+        target: /home/sellbird/.claude
+    environment:
+      SELLBIRD_AUTOSTART: ${SELLBIRD_AUTOSTART:-false}
+    restart: unless-stopped
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  sellbird-home:

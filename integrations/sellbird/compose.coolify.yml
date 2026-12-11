@@ -1,0 +1,31 @@
+# Sellbird on the server, as a Coolify "Docker Compose" resource:
+#   Base Directory: /integrations/sellbird
+#   Docker Compose Location: /compose.coolify.yml
+#   Connect To Predefined Network: on (so LeadOS can reach it by name)
+#   No domain: the dashboard must never be public.
+#
+# Set in Coolify: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+# LeadOS then uses SELLBIRD_URL=http://sellbird:5556 and
+# SELLBIRD_HOST_HEADER=127.0.0.1:5555.
+services:
+  sellbird:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # A fixed name, so LeadOS reaches it at http://sellbird:5556 on the
+    # shared network.
+    container_name: sellbird
+    command: ["dashboard"]
+    environment:
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN}
+      SELLBIRD_AUTOSTART: "true"
+    ports:
+      # The server's own loopback only, for an SSH tunnel to the dashboard.
+      - "127.0.0.1:5565:5556"
+    volumes:
+      - sellbird-home:/data/sellbird
+    restart: unless-stopped
+    init: true
+
+volumes:
+  sellbird-home:

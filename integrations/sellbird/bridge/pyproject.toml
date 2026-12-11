@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sellbird-leados"
+version = "0.1.0"
+description = "Sellbird extension for Tanz LeadOS: lead import and export, MCP tools, and a read-only inbox reader."
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-only" }
+
+[project.entry-points."sellbird.extensions"]
+leados = "sellbird_leados:install"
+
+[tool.setuptools]
+packages = ["sellbird_leados"]

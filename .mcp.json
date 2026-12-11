@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sellbird": {
+      "command": "docker",
+      "args": ["exec", "-i", "sellbird", "python", "-m", "sellbird", "mcp"]
+    }
+  }
+}

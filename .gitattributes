@@ -1,0 +1,4 @@
+# The entrypoint runs under /bin/sh in the image; a CRLF checkout (core.autocrlf
+# on Windows) breaks it with "set: illegal option". Keep shell scripts LF everywhere.
+*.sh text eol=lf
+Dockerfile text eol=lf

@@ -1,0 +1,905 @@
+/*
+ * The workspace screens were written against the previous stylesheet's
+ * variable and class names. These map them onto the current design tokens, so
+ * the screens follow the theme (dark and light) without a rewrite. Scoped to
+ * .ws-main, which wraps every workspace screen and its dossier overlay.
+ */
+.ws-main {
+  --text: var(--fg);
+  --text-dim: var(--fg-muted);
+  --text-faint: var(--fg-faint);
+  --muted: var(--fg-muted);
+  --panel-2: var(--raised);
+  --panel-3: var(--raised-hover);
+  --line-soft: var(--line);
+  --accent-dim: var(--accent-soft);
+  --amber: var(--warn-fg);
+  --green: var(--good-fg);
+  --red: var(--bad-fg);
+  --purple: var(--viz-7);
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ws-main a {
+  color: var(--accent-fg);
+}
+.ws-main a:hover {
+  text-decoration: underline;
+}
+.ws-main h3 {
+  font-weight: 600;
+}
+.ws-main p {
+  margin: 0 0 8px;
+}
+.ws-main .muted {
+  color: var(--fg-muted);
+}
+.ws-main .faint {
+  color: var(--fg-faint);
+}
+.ws-main .small {
+  font-size: 12px;
+}
+.ws-main .mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+.ws-main .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ws-main .spacer {
+  flex: 1;
+}
+
+/* Buttons, matched to the shared Button component. */
+.ws-main .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.ws-main .btn:hover:not(:disabled) {
+  background: var(--raised-hover);
+  text-decoration: none;
+}
+.ws-main .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ws-main .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ws-main .btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.ws-main .btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-muted);
+}
+.ws-main .btn.ghost:hover:not(:disabled) {
+  background: var(--wash-strong);
+  color: var(--fg);
+}
+.ws-main .btn.danger {
+  background: transparent;
+  border-color: var(--bad-soft);
+  color: var(--bad-fg);
+}
+.ws-main .btn.sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* Badges, matched to the shared Badge component. */
+.ws-main .badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--neutral-soft);
+  color: var(--neutral-fg);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Native controls outside the workspace field wrappers. */
+/* :where keeps these below the workspace's own field and picker rules. */
+.ws-main :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--fg);
+  font-size: 13px;
+}
+.ws-main input::placeholder,
+.ws-main textarea::placeholder {
+  color: var(--fg-faint);
+}
+.ws-main select option {
+  background: var(--overlay);
+  color: var(--fg);
+}
+.ws-main input:focus-visible,
+.ws-main select:focus-visible,
+.ws-main textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.ws-main input[type='checkbox'],
+.ws-main input[type='radio'] {
+  accent-color: var(--accent);
+}
+
+/* Tables. */
+.ws-main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.ws-main th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-faint);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ws-main td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.ws-main tbody tr:hover {
+  background: var(--wash);
+}
+.ws-main details > summary {
+  cursor: pointer;
+}
+.ws-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 24px;
+}
+.ws-heading h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.ws-heading p {
+  color: var(--text-dim);
+  margin: 0;
+  max-width: 68ch;
+}
+.ws-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--text-faint);
+  font-weight: 650;
+}
+.ws-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ws-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(260px, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+.ws-surface {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+.ws-surface h2 {
+  font-size: 16px;
+  font-weight: 620;
+  margin: 0 0 12px;
+  letter-spacing: -0.2px;
+}
+.ws-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.ws-section-head h2 {
+  margin: 0;
+}
+.ws-presets,
+.ws-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  margin-bottom: 20px;
+}
+.ws-presets {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ws-presets label,
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ws-field small {
+  min-height: 16px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+.ws-field input,
+.ws-field select,
+.ws-field textarea,
+.ws-presets select {
+  width: 100%;
+  min-height: 38px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-weight: 400;
+}
+.ws-field textarea {
+  resize: vertical;
+}
+.ws-field input:focus-visible,
+.ws-field textarea:focus-visible,
+.ws-field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ws-context {
+  margin-bottom: 20px;
+}
+.ws-picker {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+}
+.ws-picker-control {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 5px;
+  min-width: 0;
+}
+.ws-picker-control:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ws-picker-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 8px 0;
+}
+.ws-picker-tags li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 2px 2px 8px;
+  background: var(--accent-dim);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.ws-picker-input {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ws-picker-input input {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ws-picker-input input:focus-visible {
+  outline: none;
+}
+.ws-picker-input input::placeholder {
+  color: var(--text-faint);
+}
+.ws-picker button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-dim);
+  background: transparent;
+  cursor: pointer;
+}
+.ws-picker-input > button {
+  margin-right: 4px;
+}
+.ws-picker button:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--panel-3);
+}
+.ws-picker-tags button {
+  color: var(--text);
+}
+.ws-picker button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.ws-picker button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ws-picker svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+.ws-picker-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin-top: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 35%);
+}
+.ws-picker-status {
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line-soft);
+}
+.ws-picker-menu ul {
+  margin: 0;
+  padding: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) var(--panel);
+  list-style: none;
+}
+.ws-picker-menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  min-height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ws-picker-menu li.active {
+  background: var(--accent-dim);
+}
+.ws-picker-menu li > span {
+  min-width: 0;
+}
+.ws-picker-menu strong {
+  font-size: 12px;
+  font-weight: 550;
+}
+.ws-picker-menu li small {
+  display: block;
+  min-height: 0;
+  margin-top: 2px;
+  color: var(--text-dim);
+}
+.ws-picker-menu li > small {
+  flex-shrink: 0;
+  max-width: 35%;
+  text-align: right;
+}
+.ws-picker-menu li.active small {
+  color: var(--text);
+}
+.ws-picker-attribution {
+  margin-top: -3px;
+}
+.ws-picker-attribution a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ws-ledger-tokens {
+  display: block;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+.ws-service-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.ws-service-groups > div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.ws-service-groups .ws-toggle {
+  margin-top: 8px;
+  font-weight: 400;
+}
+.ws-service-groups summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ws-divider {
+  height: 1px;
+  background: var(--line-soft);
+  margin: 20px 0;
+}
+.ws-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: fit-content;
+}
+.ws-segment button {
+  border: 0;
+  border-radius: 4px;
+  padding: 7px 13px;
+  background: transparent;
+  color: var(--text-dim);
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.ws-segment button:hover {
+  background: var(--panel-3);
+  color: var(--text);
+}
+.ws-segment button.selected {
+  background: var(--accent-dim);
+  color: var(--text);
+}
+.ws-provider-list {
+  margin: 22px 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ws-provider-list legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.ws-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line-soft);
+  padding: 12px 0;
+  cursor: pointer;
+}
+.ws-toggle input,
+.ws-check input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.ws-toggle span:nth-child(2) {
+  flex: 1;
+}
+.ws-toggle strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+}
+.ws-toggle small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 11px;
+  margin-top: 3px;
+}
+.ws-toggle:has(input:disabled) {
+  color: var(--text-faint);
+  cursor: default;
+}
+.ws-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 12px 0;
+}
+.ws-limits {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ws-cost {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  margin: 20px 0 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ws-cost strong,
+.ws-cost small {
+  display: block;
+}
+.ws-cost strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+  font-weight: 600;
+}
+.ws-cost small {
+  font-size: 11px;
+  color: var(--text-faint);
+  max-width: 46ch;
+}
+.ws-waterfall {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ws-waterfall li {
+  position: relative;
+  padding: 0 0 25px 34px;
+  counter-increment: step;
+}
+.ws-waterfall li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 11px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+.ws-waterfall li:not(:last-child)::after {
+  content: '';
+  width: 1px;
+  background: var(--line);
+  position: absolute;
+  top: 26px;
+  bottom: 4px;
+  left: 10px;
+}
+.ws-waterfall strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.ws-waterfall span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.ws-summary {
+  position: sticky;
+  top: 0;
+}
+.ws-run-summary {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 12px 0 18px;
+}
+.ws-run-summary span {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.ws-run-summary strong {
+  display: block;
+  color: var(--text);
+  margin-top: 3px;
+  font-size: 14px;
+}
+.ws-filter {
+  margin: 12px 0 18px;
+}
+.ws-table-wrap {
+  overflow: auto;
+}
+.ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+.ws-table th {
+  color: var(--text-faint);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-weight: 550;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.ws-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  max-width: 280px;
+}
+.ws-table small,
+.ws-run-list small,
+.ws-evidence small {
+  display: block;
+  color: var(--text-faint);
+  margin-top: 5px;
+  font-size: 11px;
+}
+.ws-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+}
+.ws-link:hover {
+  text-decoration: underline;
+}
+.ws-status {
+  border: 1px solid var(--line);
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.ws-status.warm {
+  color: var(--green);
+}
+.ws-status.prewarm {
+  color: var(--amber);
+}
+.ws-empty {
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--text-dim);
+}
+.ws-empty strong {
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--text);
+}
+.ws-empty p {
+  max-width: 58ch;
+  margin: 12px auto;
+}
+.ws-alert {
+  border: 1px solid var(--amber);
+  background: var(--panel-2);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.ws-timeline {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.ws-timeline summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.ws-timeline ol {
+  list-style: none;
+  padding: 0;
+  max-height: 300px;
+  overflow: auto;
+}
+.ws-timeline li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: 12px;
+}
+.ws-timeline time {
+  color: var(--text-faint);
+  min-width: 135px;
+  font-size: 10px;
+}
+.ws-ledger {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.ws-run-list {
+  display: grid;
+}
+.ws-run-list button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+.ws-run-list button:hover {
+  color: var(--accent);
+}
+.ws-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 100;
+}
+.ws-dossier {
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  width: min(660px, 100%);
+  padding: 28px;
+  overflow: auto;
+}
+.ws-dossier section {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.ws-dossier h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.ws-dossier p {
+  font-size: 13px;
+}
+.ws-evidence {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.ws-evidence p {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.ws-callout {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  margin: 20px 0;
+  font-size: 12px;
+}
+.ws-draft {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.7 inherit;
+  color: var(--text-dim);
+}
+.ws-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 28px;
+}
+.ws-stats > div {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+.ws-stats span {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.ws-stats strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  padding-top: 5px;
+}
+.ws-error {
+  color: var(--amber) !important;
+}
+.ws-main button:focus-visible,
+.ws-main a:focus-visible,
+.ws-dossier button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 1200px) {
+  .ws-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-summary {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .ws-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ws-fields,
+  .ws-presets,
+  .ws-cost,
+  .ws-limits {
+    grid-template-columns: 1fr;
+  }
+  .ws-surface {
+    padding: 16px;
+  }
+  .ws-section-head {
+    flex-wrap: wrap;
+  }
+  .ws-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ws-stats strong {
+    font-size: 18px;
+  }
+  .ws-timeline li {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ws-dossier {
+    padding: 20px;
+  }
+}

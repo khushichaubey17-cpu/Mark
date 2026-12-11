@@ -1,0 +1,571 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Fonts - self-hosted Geist, latin + latin-ext (the rupee sign lives  */
+/* in latin-ext and is only fetched when a page shows one).            */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/*                                                                     */
+/* Dark is the default. Every value below was checked by script:      */
+/* text on every surface is at least 4.5:1, marks at least 3:1, in    */
+/* both themes. Change a value and re-run the check before shipping.  */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* surfaces: canvas -> panel -> raised -> overlay */
+  --bg: #08090c;
+  --panel: #0d0f14;
+  --raised: #13151c;
+  --overlay: #181b24;
+  --raised-hover: #1b1e27;
+  --tooltip-bg: #232733;
+  --tooltip-fg: #eceef3;
+
+  --fg: #eceef3;
+  --fg-muted: #adb3c3;
+  --fg-faint: #8b92a4;
+  --fg-disabled: #565c6b;
+
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.13);
+  --wash: rgb(255 255 255 / 0.04);
+  --wash-strong: rgb(255 255 255 / 0.08);
+  --scrim: rgb(4 5 8 / 0.66);
+
+  /* the one accent */
+  --accent: #6551e2;
+  --accent-hover: #7061ea;
+  --accent-fg: #a3a2ff;
+  --accent-soft: rgb(101 81 226 / 0.18);
+  --on-accent: #ffffff;
+
+  /* meaning: solid mark, readable text, soft fill */
+  --good: #30a46c;
+  --good-fg: #3dd68c;
+  --good-soft: rgb(48 164 108 / 0.15);
+  --warn: #e2a336;
+  --warn-fg: #f5b83d;
+  --warn-soft: rgb(226 163 54 / 0.15);
+  --bad: #e5484d;
+  --bad-fg: #ff6b70;
+  --bad-soft: rgb(229 72 77 / 0.15);
+  --bad-strong: #d33a3e;
+  --info: #3b8fe0;
+  --info-fg: #6cb6ff;
+  --info-soft: rgb(59 143 224 / 0.15);
+  --neutral: #69707f;
+  --neutral-fg: #adb3c3;
+  --neutral-soft: rgb(125 132 150 / 0.16);
+
+  /* charts: categorical slots (fixed order), ordinal and sequential ramps */
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-5: #d55181;
+  --viz-6: #008300;
+  --viz-7: #9085e9;
+  --viz-8: #e66767;
+  --ord-1: #bbbdfe;
+  --ord-2: #9f9efd;
+  --ord-3: #867efb;
+  --ord-4: #6f61ea;
+  --ord-5: #5a47cf;
+  --seq-1: #292559;
+  --seq-2: #3c3384;
+  --seq-3: #5245b5;
+  --seq-4: #6c5de7;
+  --seq-5: #8c86ff;
+  --seq-6: #b4b5fe;
+  --viz-track: rgb(255 255 255 / 0.07);
+  --viz-grid: rgb(255 255 255 / 0.06);
+
+  /* shadows are for things that float, nothing else */
+  --elev-popover: 0 0 0 1px var(--line-strong), 0 12px 32px -8px rgb(0 0 0 / 0.62);
+  --elev-overlay: 0 0 0 1px var(--line-strong), 0 28px 72px -16px rgb(0 0 0 / 0.78);
+  --elev-drag: 0 0 0 1px var(--line-strong), 0 22px 44px -10px rgb(0 0 0 / 0.72);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f5f7;
+  --panel: #fafafb;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --raised-hover: #f1f2f5;
+  --tooltip-bg: #161922;
+  --tooltip-fg: #f4f5f7;
+
+  --fg: #0f1117;
+  --fg-muted: #454b5b;
+  --fg-faint: #5f6676;
+  --fg-disabled: #a3a8b5;
+
+  --line: rgb(16 20 34 / 0.09);
+  --line-strong: rgb(16 20 34 / 0.17);
+  --wash: rgb(16 20 34 / 0.035);
+  --wash-strong: rgb(16 20 34 / 0.07);
+  --scrim: rgb(20 22 32 / 0.42);
+
+  --accent: #5f4adb;
+  --accent-hover: #5540c8;
+  --accent-fg: #5540c8;
+  --accent-soft: rgb(95 74 219 / 0.12);
+  --on-accent: #ffffff;
+
+  --good: #2a9d67;
+  --good-fg: #067347;
+  --good-soft: rgb(42 157 103 / 0.12);
+  --warn: #b78008;
+  --warn-fg: #865d06;
+  --warn-soft: rgb(183 128 8 / 0.12);
+  --bad: #e5484d;
+  --bad-fg: #bc2c32;
+  --bad-soft: rgb(229 72 77 / 0.1);
+  --bad-strong: #d33a3e;
+  --info: #3b8de2;
+  --info-fg: #1467b4;
+  --info-soft: rgb(59 141 226 / 0.12);
+  --neutral: #828b9d;
+  --neutral-fg: #454b5b;
+  --neutral-soft: rgb(100 108 128 / 0.11);
+
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-5: #e87ba4;
+  --viz-6: #008300;
+  --viz-7: #6250d6;
+  --viz-8: #e34948;
+  --ord-1: #9f9efd;
+  --ord-2: #867efb;
+  --ord-3: #6f61ea;
+  --ord-4: #5a47cf;
+  --ord-5: #472bb3;
+  --seq-1: #e4e6ff;
+  --seq-2: #c6c8fe;
+  --seq-3: #a3a2fd;
+  --seq-4: #8076fa;
+  --seq-5: #6250d9;
+  --seq-6: #472bb3;
+  --viz-track: rgb(16 20 34 / 0.07);
+  --viz-grid: rgb(16 20 34 / 0.07);
+
+  --elev-popover: 0 0 0 1px var(--line), 0 12px 32px -10px rgb(16 20 34 / 0.2);
+  --elev-overlay: 0 0 0 1px var(--line), 0 28px 72px -18px rgb(16 20 34 / 0.3);
+  --elev-drag: 0 0 0 1px var(--line), 0 22px 44px -12px rgb(16 20 34 / 0.28);
+}
+
+/* What a band or an outcome looks like. One place, so "hot" is the same green everywhere. */
+:root {
+  --hot: var(--good);
+  --hot-fg: var(--good-fg);
+  --hot-soft: var(--good-soft);
+  --warm: var(--warn);
+  --warm-fg: var(--warn-fg);
+  --warm-soft: var(--warn-soft);
+  --cold: var(--neutral);
+  --cold-fg: var(--neutral-fg);
+  --cold-soft: var(--neutral-soft);
+  --won: var(--good);
+  --won-fg: var(--good-fg);
+  --won-soft: var(--good-soft);
+  --lost: var(--bad);
+  --lost-fg: var(--bad-fg);
+  --lost-soft: var(--bad-soft);
+
+  --dur-1: 150ms;
+  --dur-2: 200ms;
+  --dur-3: 250ms;
+
+  /* layout */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 56px;
+  --topbar-h: 48px;
+
+  /* the tone a component is wearing; set with data-tone */
+  --tone: var(--neutral);
+  --tone-fg: var(--neutral-fg);
+  --tone-soft: var(--neutral-soft);
+}
+
+[data-tone="accent"] { --tone: var(--accent); --tone-fg: var(--accent-fg); --tone-soft: var(--accent-soft); }
+[data-tone="good"], [data-tone="hot"], [data-tone="won"] { --tone: var(--good); --tone-fg: var(--good-fg); --tone-soft: var(--good-soft); }
+[data-tone="warn"], [data-tone="warm"] { --tone: var(--warn); --tone-fg: var(--warn-fg); --tone-soft: var(--warn-soft); }
+[data-tone="bad"], [data-tone="lost"] { --tone: var(--bad); --tone-fg: var(--bad-fg); --tone-soft: var(--bad-soft); }
+[data-tone="info"] { --tone: var(--info); --tone-fg: var(--info-fg); --tone-soft: var(--info-soft); }
+[data-tone="neutral"], [data-tone="cold"] { --tone: var(--neutral); --tone-fg: var(--neutral-fg); --tone-soft: var(--neutral-soft); }
+
+/* ------------------------------------------------------------------ */
+/* Tailwind theme: utilities are generated from the tokens above.     */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-hero: 3.75rem;
+  --text-hero--line-height: 3.75rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --breakpoint-3xl: 120rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-in: fade-in 150ms var(--ease-out) both;
+  --animate-fade-out: fade-out 110ms ease-in both;
+  --animate-pop-in: pop-in 170ms var(--ease-out) both;
+  --animate-pop-out: pop-out 110ms ease-in both;
+  --animate-rise: rise 180ms var(--ease-out) both;
+  --animate-toast-in: toast-in 220ms var(--ease-out) both;
+  --animate-pulse-soft: pulse-soft 1.9s ease-in-out infinite;
+  --animate-skeleton: skeleton 1.5s ease-in-out infinite;
+  --animate-spin: spin 0.7s linear infinite;
+  --animate-celebrate: celebrate 900ms var(--ease-out) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(2px) scale(0.985); }
+  }
+  @keyframes rise {
+    from { opacity: 0.92; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes skeleton {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes celebrate {
+    0% { opacity: 0; transform: scale(0.6); }
+    35% { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-raised-hover: var(--raised-hover);
+  --color-tooltip-bg: var(--tooltip-bg);
+  --color-tooltip-fg: var(--tooltip-fg);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-disabled: var(--fg-disabled);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-wash: var(--wash);
+  --color-wash-strong: var(--wash-strong);
+  --color-scrim: var(--scrim);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-good: var(--good);
+  --color-good-fg: var(--good-fg);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-fg: var(--warn-fg);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-fg: var(--bad-fg);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-strong: var(--bad-strong);
+  --color-info: var(--info);
+  --color-info-fg: var(--info-fg);
+  --color-info-soft: var(--info-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-fg: var(--neutral-fg);
+  --color-neutral-soft: var(--neutral-soft);
+
+  --color-tone: var(--tone);
+  --color-tone-fg: var(--tone-fg);
+  --color-tone-soft: var(--tone-soft);
+
+  --color-viz-track: var(--viz-track);
+  --color-viz-grid: var(--viz-grid);
+
+  --shadow-popover: var(--elev-popover);
+  --shadow-overlay: var(--elev-overlay);
+  --shadow-drag: var(--elev-drag);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow: hidden;
+  }
+
+  button,
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  /* One focus ring, everywhere, only for keyboards. */
+  :focus-visible {
+    outline: 2px solid var(--accent-fg);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Number inputs read as plain fields; the steppers add nothing but noise. */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* A few things utilities cannot say                                   */
+/* ------------------------------------------------------------------ */
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A hairline that fades at both ends - used to separate without boxing. */
+@utility hairline-fade {
+  background-image: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
+  height: 1px;
+}
+
+/* The app canvas: near-black with the faintest pull toward the accent at the top. */
+@utility canvas {
+  background-color: var(--bg);
+  background-image: radial-gradient(1200px 420px at 50% -180px, var(--accent-soft), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@layer components {
+  /* Range input - the radius slider. */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent) var(--fill, 0%), var(--viz-track) var(--fill, 0%));
+  }
+  .slider::-moz-range-track {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--viz-track);
+  }
+  .slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--fg);
+    border: 3px solid var(--accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  }
+  .slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fg);
+    border: 3px solid var(--accent);
+  }
+
+  /* While a board card is being dragged nothing on the page should select or scroll-chain. */
+  .is-dragging,
+  .is-dragging * {
+    user-select: none !important;
+    cursor: grabbing !important;
+  }
+}
+
+/* Nothing should move for people who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
