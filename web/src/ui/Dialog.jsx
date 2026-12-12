@@ -8,6 +8,7 @@ const WIDTH = {
   sm: 'max-w-[440px]',
   md: 'max-w-[560px]',
   lg: 'max-w-[880px]',
+  xl: 'max-w-[1120px]',
 };
 
 /** Dismissing a toast must not count as "clicked outside the dialog". */
